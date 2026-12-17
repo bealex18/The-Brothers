@@ -39,6 +39,7 @@ Tudo fica em `js/casa.config.js`. O HTML não tem o nome da casa escrito.
 - `notaGoogle`: nota, total de avaliações e data em que foi conferida no Google. Os textos das avaliações não vão para o site.
 - `equipe`: nome, etiqueta, fotos e pausas de cada barbeiro (Naldo, Val, Michel e Victor; a casa não informou pausas)
 - `heroImagem`: imagem ilustrativa das cadeiras (`assets/img/hero/cadeiras-{768,1536}.{webp,jpg}`), atrás do texto do topo, com o rótulo "Imagem ilustrativa". Não é foto da casa.
+- `heroEquipe`: foto da equipe (`assets/img/hero/equipe-fachada.webp`) numa janela em arco à direita do topo, por cima das cadeiras, com os cartões "Desde" e de horário (lido de `horario`) e a logo. Mostrada inteira, na proporção original.
 - `faixa` e `galeria`: só fotos da casa, em `assets/img/galeria/`. A galeria é um mosaico em colunas: cada foto entra na proporção original (informe `width` e `height` do arquivo). Novas fotos: WebP, até 900 px de largura, sem EXIF.
 - Menu do topo: links fixos para as seções (`index.html`), WhatsApp e "Agendar" vêm da config; o menu do celular fica em `js/menu.js`.
 - `servicos` e `combos`: duração e preço de exemplo em centavos

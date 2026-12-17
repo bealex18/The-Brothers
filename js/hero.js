@@ -40,3 +40,44 @@ if (H && alvo) {
   alvo.replaceChildren(picture, rot);
   alvo.hidden = false;
 }
+
+// Foto da equipe numa janela em arco, com dois cartões de vidro e a logo (lidos da config).
+const E = CASA.heroEquipe;
+const arco = document.getElementById('hero-arco');
+if (E && arco) {
+  const el = (tag, cls, txt) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt) n.textContent = txt;
+    return n;
+  };
+  // '19:30' -> '19h30'; '07:30' -> '7h30'; '09:00' -> '9h'
+  const hora = (hhmm) => {
+    const [hh, mm] = hhmm.split(':').map(Number);
+    return mm ? `${hh}h${String(mm).padStart(2, '0')}` : `${hh}h`;
+  };
+  const cartao = (cls, titulo, sub) => {
+    const c = el('p', `hero-arco__card ${cls}`);
+    c.append(el('strong', '', titulo), el('span', '', sub));
+    return c;
+  };
+
+  const janela = el('div', 'hero-arco__janela');
+  const img = el('img', 'hero-arco__img');
+  Object.assign(img, { src: E.src, width: E.width, height: E.height, alt: E.alt, decoding: 'async' });
+  janela.append(img);
+  arco.style.setProperty('--arco-ratio', String(E.width / E.height));
+  const filhos = [janela, cartao('hero-arco__card--desde', `Desde ${CASA.desde}`, `no ${CASA.bairro} de ${CASA.cidade}`)];
+
+  // Horário: fechamento de seg a sex (se for igual nos cinco dias) e abertura de sábado.
+  const sem = CASA.horario.semana;
+  const uteis = sem.slice(1, 6);
+  const fecha = uteis.every((d) => d && d.fecha === uteis[0]?.fecha) ? uteis[0].fecha : null;
+  if (fecha && sem[6]) filhos.push(cartao('hero-arco__card--horario', `Seg a sex até ${hora(fecha)}`, `sábado a partir das ${hora(sem[6].abre)}`));
+
+  const selo = el('span', 'hero-arco__logo');
+  selo.dataset.logo = '60';
+  filhos.push(selo);
+  arco.replaceChildren(...filhos);
+  arco.hidden = false;
+}

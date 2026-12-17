@@ -110,16 +110,21 @@
   pointer-events: none;
 }
 
-/* Celular e tablet: foto atrás do texto em toda a seção, cadeiras no centro (--foco-x),
-   escurecida por igual e dissolvendo no #111 embaixo */
+/* Celular e tablet: foto atrás do bloco de texto (da borda de cima até o fim dos botões),
+   cadeiras no centro (--foco-x), escurecida por igual e dissolvendo no #111 embaixo.
+   Fica na mesma linha da grade que o texto, esticada até as bordas da tela: assim a foto da
+   equipe, que vem abaixo, não muda o enquadramento das cadeiras. */
 @media (max-width: 899px) {
+  .hero__text,
   .hero__media {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .hero__media {
+    position: relative;
     z-index: 0;
-    bottom: 0;
+    align-self: stretch;
+    margin: calc(-1 * var(--s6)) calc(-1 * var(--s4)) calc(-1 * var(--s6));
   }
   .hero__img {
     width: 100%;
@@ -171,6 +176,157 @@
   .hero__media-tag {
     right: var(--s5);
     bottom: var(--s4);
+  }
+}
+
+/* ---------- Hero: foto da equipe numa janela em arco ----------
+   Topo em semicírculo completo, base com cantos de 24px, filete dourado, aro escuro por fora
+   e brilho dourado suave. A foto entra inteira, na proporção da config (--arco-ratio).
+   Os cartões e a logo ficam abaixo da altura dos rostos (entre 22% e 39% da foto). */
+.hero-arco {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  justify-self: center;
+  width: min(320px, calc(100% - 64px));
+  aspect-ratio: var(--arco-ratio, 0.747);
+}
+.hero-arco__janela {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Raio vertical do topo = metade da largura (em % da altura) para o semicírculo ser completo */
+  border-radius: 50% 50% 24px 24px / calc(50% * var(--arco-ratio, 0.747)) calc(50% * var(--arco-ratio, 0.747)) 24px 24px;
+  background: #111111;
+  box-shadow:
+    0 0 0 7px #0c0c0c,
+    0 0 0 8px rgba(206, 164, 104, 0.22),
+    0 0 48px 10px rgba(206, 164, 104, 0.2),
+    0 30px 60px rgba(0, 0, 0, 0.55);
+}
+/* Filete dourado por cima da foto: assim a foto ocupa a janela inteira, sem corte */
+.hero-arco__janela::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #cea468;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.hero-arco__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-arco__card {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(206, 164, 104, 0.4);
+  border-radius: 14px;
+  background: rgba(17, 17, 17, 0.82);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .hero-arco__card {
+    background: rgba(17, 17, 17, 0.5);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+.hero-arco__card strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #cea468;
+}
+.hero-arco__card span {
+  font-size: 13px;
+  color: #f2f2f2;
+}
+/* "Desde 2000" sobre a borda esquerda, na altura dos braços cruzados */
+.hero-arco__card--desde {
+  left: -26px;
+  top: 47%;
+}
+/* Horário sobre a borda direita, mais abaixo */
+.hero-arco__card--horario {
+  right: -26px;
+  top: 65%;
+}
+/* Quadrado pequeno e inclinado com a logo, no canto inferior esquerdo */
+.hero-arco__logo {
+  position: absolute;
+  z-index: 1;
+  left: -18px;
+  bottom: -18px;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid rgba(206, 164, 104, 0.6);
+  border-radius: 16px;
+  background: #111111;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(206, 164, 104, 0.18);
+  rotate: -7deg;
+}
+
+/* Flutuação leve (até 10px), só sem preferência por menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-arco__card,
+  .hero-arco__logo {
+    animation: arco-flutua 6s ease-in-out infinite;
+  }
+  .hero-arco__card--horario {
+    animation-delay: -2s;
+  }
+  .hero-arco__logo {
+    animation-delay: -4s;
+  }
+}
+@keyframes arco-flutua {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* Celular e tablet: abaixo dos botões, centralizado, cartões dentro da tela */
+@media (max-width: 899px) {
+  .hero-arco {
+    margin-top: var(--s5);
+    margin-bottom: var(--s4);
+  }
+  .hero-arco__card {
+    padding: 8px 12px;
+  }
+  .hero-arco__card strong {
+    font-size: 14px;
+  }
+  .hero-arco__card span {
+    font-size: 12px;
+  }
+  .hero-arco__card--desde {
+    left: -22px;
+  }
+  .hero-arco__card--horario {
+    right: -22px;
+  }
+}
+
+/* Computador: coluna da direita, no máximo 420px, para as cadeiras continuarem aparecendo */
+@media (min-width: 900px) {
+  .hero-arco {
+    align-self: center;
+    width: min(420px, calc(100% - 64px));
   }
 }
 

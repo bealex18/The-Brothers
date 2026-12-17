@@ -167,6 +167,15 @@ export const CASA = Object.freeze({
     focoX: 0.352,
   },
 
+  // ---------- Foto da equipe no topo (janela em arco, à direita, por cima das cadeiras) ----------
+  // Mostrada inteira, na proporção original. Os cartões e a logo ficam abaixo dos rostos.
+  heroEquipe: {
+    src: 'assets/img/hero/equipe-fachada.webp',
+    width: 900,
+    height: 1205,
+    alt: 'Equipe da The Brothers em frente à barbearia',
+  },
+
   // ---------- Faixa larga entre Serviços e Equipe ----------
   faixa: {
     src: 'assets/img/galeria/equipe-em-acao.webp',
