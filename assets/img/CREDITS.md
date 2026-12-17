@@ -1,13 +1,14 @@
 # Créditos das imagens
 
-Fotos e logo da The Brothers Barbershop (Campinas - SP), enviadas pela casa para esta demonstração.
+Fotos e logo da The Brothers Barbershop (Campinas - SP), enviadas pela casa para esta demonstração. A única exceção é a imagem do topo (cadeiras), que é ilustrativa.
 Agenda, clientes e preços do site e do painel são de exemplo.
 
 | Arquivo | Onde aparece | Origem |
 |---|---|---|
+| `hero/cadeiras-1536` e `-768` (`.webp` e `.jpg`, 1536×1024) | Topo do site (hero), atrás do texto | Imagem ilustrativa enviada pelo dono do projeto (duas cadeiras diante do espelho). Não é foto da casa: aparece com o rótulo "Imagem ilustrativa". |
 | `equipe/equipe-naldo.webp`, `equipe-val.webp`, `equipe-victor.webp` (460×575, 4:5) e `*-avatar.webp` (160×160) | "Nossa equipe", agendamento e painel | Recortes de `galeria/equipe-em-acao.webp` (Naldo à esquerda, Victor no meio, Val à direita). |
 | `equipe/equipe-michel.webp` (500×625, 4:5) e `equipe-michel-avatar.webp` | "Nossa equipe", agendamento e painel | Recorte de `galeria/michel-cadeira.webp`. |
-| `galeria/ambiente-bancada.webp` (685×857) | Topo do site (hero) e galeria | Foto da casa. |
+| `galeria/ambiente-bancada.webp` (685×857) | Galeria | Foto da casa. |
 | `galeria/equipe-em-acao.webp` (1536×1024) | Faixa entre Serviços e Equipe, e galeria | Foto da casa. |
 | `galeria/michel-cadeira.webp`, `ambiente-quadro-boxe.webp`, `ambiente-quadros-f1.webp` | Galeria | Fotos da casa. |
 | `galeria/ambiente-sala-espera.webp` (900×1596), `ambiente-lavatorios.webp`, `ambiente-salao-hexagonal.webp`, `ambiente-salao-bicicleta.webp` (756×1344) | Galeria | Fotos da casa, convertidas para WebP (até 900 px de largura, sem EXIF). |

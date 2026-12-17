@@ -154,12 +154,17 @@ export const CASA = Object.freeze({
   ],
 
   // ---------- Imagem do topo (hero) ----------
-  // Foto em retrato (4:5): moldura vertical à direita no desktop; no celular, atrás do texto.
+  // Arquivos `${base}-${largura}.webp` e `.jpg` (reserva). width/height = a maior versão.
+  // Fica atrás do texto em toda a largura do topo. A bancada aparece só na galeria.
   heroImagem: {
-    src: 'assets/img/galeria/ambiente-bancada.webp',
-    width: 685,
-    height: 857,
-    alt: 'Bancada da barbearia com máquinas, tesouras, pentes, escova e borrifador em forma de caveira',
+    base: 'assets/img/hero/cadeiras',
+    larguras: [768, 1536],
+    width: 1536,
+    height: 1024,
+    alt: 'Duas cadeiras de barbeiro diante de um espelho (imagem ilustrativa)',
+    rotulo: 'Imagem ilustrativa',
+    // Fração da largura da imagem onde fica o centro das cadeiras (posiciona a foto no desktop)
+    focoX: 0.352,
   },
 
   // ---------- Faixa larga entre Serviços e Equipe ----------
